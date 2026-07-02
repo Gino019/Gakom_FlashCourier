@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: flashcourier
+
+  # ===========================
+  # DATASOURCE - MySQL
+  # ===========================
+  datasource:
+    url: jdbc:mysql://localhost:3306/dbexamenpj3?createDatabaseIfNotExist=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ===========================
+  # JPA / HIBERNATE
+  # ===========================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  # ===========================
+  # THYMELEAF
+  # ===========================
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+    mode: HTML
+
+  # ===========================
+  # SECURITY (usuario de prueba)
+  # ===========================
+  security:
+    user:
+      name: admin
+      password: admin123
+
+# ===========================
+# SERVIDOR
+# ===========================
+server:
+  port: 8080
+
+# ===========================
+# LOGGING
+# ===========================
+logging:
+  level:
+    com.flashcourier: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
